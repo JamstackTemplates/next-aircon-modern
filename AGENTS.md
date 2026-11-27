@@ -28,6 +28,13 @@ site.config.json. Keep the provisioner's config shape: name, description, domain
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
+Route files in `app/` own page copy, including Contact checklist text. `content/business.ts` owns
+public identity and contact details. `content/systems.ts` owns system specs, indicative installation
+prices and availability. `content/pricing.ts` owns service fees. `content/repairs.ts` owns symptoms and
+shared electrical safety copy. `content/service-areas.ts` owns districts, coverage and suburbs, with
+schematic geometry in `content/district-shapes.ts`. `content/hours.ts` owns the weekly schedule.
+Keep the file's default time zone and `site.config.json` in sync. See README.md for owner-edit examples.
+
 ## Styling: Tailwind CSS v4
 
 Use utilities in components. `app/tailwind.input.css` owns tokens, theme mappings, base styles, small

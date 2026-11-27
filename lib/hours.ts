@@ -1,4 +1,4 @@
-/** Optional weekly opening-hours model. Time zone stays in site.config.json. */
+/** Optional weekly opening-hours model. Times are local to the business. */
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
 export type Day = typeof DAYS[number];
 export interface OpeningHours {
@@ -24,7 +24,7 @@ export function validateHours(hours: readonly OpeningHours[]): void {
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
 }
 /** Browser callers supply the clock; build/static views never compute current availability. */
-export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
+export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date(), format: 'standard' | 'lcd' = 'standard'): string {
   const fallback = 'See opening hours';
   if (!timeZone) return fallback;
   validateHours(hours);
@@ -37,11 +37,40 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   if (index < 0) return fallback;
   const current = Number(part('hour')) * 60 + Number(part('minute'));
   const today = hours.find(entry => entry.day === DAYS[index])!;
-  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Open now · until ${today.closes}`;
+  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return format === 'lcd' ? `OPEN · till ${displayTime(today.closes)}` : `Open now · until ${today.closes}`;
   for (let offset = 0; offset <= 7; offset++) {
     const day = DAYS[(index + offset) % 7];
     const entry = hours.find(value => value.day === day)!;
-    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) {
+      if (format === 'lcd') return offset === 0 ? `OPENS TODAY · ${displayTime(entry.opens)}` : `CLOSED · opens ${day.slice(0, 3)} ${displayTime(entry.opens)}`;
+      return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+    }
   }
   return 'Closed · see opening hours';
+}
+
+/** Australian 12-hour display for a local time of day. */
+export function displayTime(time: string): string {
+  const [hour, minute] = time.split(':').map(Number);
+  return `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'am' : 'pm'}`;
+}
+
+/** Group adjacent days with the same hours for a compact display. */
+export function groupHours(hours: readonly OpeningHours[]) {
+  const groups: { first: Day; last: Day; opens?: string; closes?: string }[] = [];
+  for (const day of DAYS) {
+    const entry = hours.find(item => item.day === day);
+    if (!entry) continue;
+    const previous = groups.at(-1);
+    if (previous && previous.opens === entry.opens && previous.closes === entry.closes) {
+      previous.last = day;
+    } else {
+      groups.push({ first: day, last: day, opens: entry.opens, closes: entry.closes });
+    }
+  }
+  return groups.map(({ first, last, opens, closes }) => ({
+    days: last === first ? first : `${first.slice(0, 3)}–${last.slice(0, 3)}`,
+    times: opens && closes ? `${displayTime(opens)}–${displayTime(closes)}` : 'Closed',
+    isWorkingDay: Boolean(opens && closes),
+  }));
 }

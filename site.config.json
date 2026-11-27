@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Cirrus & Hearth Climate",
+  "description": "Split-system and ducted reverse-cycle air conditioning for Canberra and Queanbeyan. Repairs, servicing and free installation quotes.",
+  "domain": "next-aircon-modern.jamstacks.net",
+  "timeZone": "Australia/Sydney",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

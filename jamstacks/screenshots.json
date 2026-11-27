@@ -1,0 +1,22 @@
+{
+  "templateId": "next-aircon-modern",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "4db04378eb4cb1003a647682e15da067ec46ef79c7938f165551d00dcced4d11",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 222123
+    },
+    {
+      "mode": "dark",
+      "sha256": "09fc1b239e5a3e4fb229525b830b1a1ae4e912f04e0683c46ab2c51f240b152c",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 202339
+    }
+  ]
+}

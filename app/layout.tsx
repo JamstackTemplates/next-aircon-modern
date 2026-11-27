@@ -6,19 +6,19 @@ import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { business } from '../content/business';
 import { site } from '../lib/site';
+import '@fontsource-variable/host-grotesk';
+import '@fontsource-variable/tektur';
+import '@fontsource-variable/ubuntu-sans';
 import './tailwind.input.css';
 
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.introduction,
+  description: site.description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
-  openGraph: { type: 'website', siteName: business.name, title: business.name,
-    description: site.description || business.introduction },
-  twitter: { card: 'summary' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" suppressHydrationWarning>
+  return <html lang="en-AU" suppressHydrationWarning>
     <head><ThemeScript /></head>
     <body><ThemeProvider>
       <a className="skip-link" href="#main">Skip to content</a>
