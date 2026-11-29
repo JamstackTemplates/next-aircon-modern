@@ -7,8 +7,8 @@ export function pageMetadata(path: string, title?: string, description = site.de
   const url = absoluteUrl(path);
   const socialTitle = title ? `${title} — ${business.name}` : business.name;
   const images = site.url ? [{
-    url: `${site.url}/og.png`, width: 1200, height: 630,
-    alt: 'Cirrus & Hearth Climate. Split-system and ducted air conditioning in Canberra.',
+    url: `${site.url}/hero-light.webp`, width: 1200, height: 896,
+    alt: 'Illustrated cutaway of a home with split-system and ducted air conditioning.',
   }] : undefined;
   return {
     ...(title ? { title } : {}),

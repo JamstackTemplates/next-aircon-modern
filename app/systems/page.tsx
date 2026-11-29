@@ -9,7 +9,7 @@ import { PageHead } from '../../components/page-head';
 import { ActionBand, SectionHeading, Text } from '../../components/sections';
 import { SystemSpec } from '../../components/system-spec';
 
-export const metadata = pageMetadata('/systems/', 'Systems', 'Compare split systems and ducted reverse-cycle heating and cooling for your Canberra home, with sizing, zones and indicative prices.');
+export const metadata = pageMetadata('/systems/', 'Systems', 'Compare split systems and ducted reverse-cycle heating and cooling for your home, with sizing, zones and indicative prices.');
 
 const fitOptions = [
   { id: 'one-room', label: 'One room' }, { id: 'few-rooms', label: 'A few rooms' },
@@ -104,7 +104,7 @@ export default function SystemsPage() {
         </figure>
         <div>
           <SectionHeading>Reverse cycle heats too</SectionHeading>
-          <div className="mt-3"><Text>One system can heat on a −5 °C Canberra morning and cool on a 38 °C afternoon. Heating output drops in deep frost, so we allow for cold-weather performance when we size the system.</Text></div>
+          <div className="mt-3"><Text>A reverse-cycle system provides both heating and cooling. Heating output drops in deep frost, so we allow for cold-weather performance when we size the system.</Text></div>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { electricalSafety, repairSymptoms } from '../../content/repairs';
+import { showDistrictDetails } from '../../content/service-areas';
 import { servicePrices } from '../../content/pricing';
 import { aud } from '../../lib/format';
 import { pageMetadata } from '../../lib/metadata';
@@ -10,7 +11,7 @@ import { PageHead } from '../../components/page-head';
 import { Action, ActionBand, DuctSteps, DuctStep, SectionHeading, Text } from '../../components/sections';
 import { SiteLink } from '../../components/site-link';
 
-export const metadata = pageMetadata('/repairs/', 'Repairs', 'Check common air conditioning symptoms, see indicative service pricing and send a repair enquiry in Canberra or Queanbeyan.');
+export const metadata = pageMetadata('/repairs/', 'Repairs', 'Check common air conditioning symptoms, see indicative service pricing and send a repair enquiry.');
 
 function Check({ number, icon, title, children }: { number: string; icon: IconName; title: string; children: ReactNode }) {
   return <li className="flex items-start gap-3 rounded-ui border border-line bg-surface px-3 py-3.5 shadow-[0_2px_0_var(--line)] sm:gap-4 sm:px-4">
@@ -72,7 +73,7 @@ export default function RepairsPage() {
       <div>
         <SectionHeading>Repair pricing</SectionHeading>
         <div className="mt-3 space-y-2">
-          <Text>Indicative prices include GST. A <SiteLink className="text-link" href="/service-areas/#districts">travel surcharge</SiteLink> applies beyond the core zone.</Text>
+          <Text>Indicative prices include GST.{showDistrictDetails && <> A <SiteLink className="text-link" href="/service-areas/#districts">travel surcharge</SiteLink> applies beyond the core zone.</>}</Text>
           <Text>Parts are quoted before they’re fitted.</Text>
         </div>
       </div>

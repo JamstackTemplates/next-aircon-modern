@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, serviceArea } from '../content/business.ts';
 import { districtShapes } from '../content/district-shapes.ts';
 import { openingHours, timeZone } from '../content/hours.ts';
 import { servicePrices } from '../content/pricing.ts';
 import { electricalSafety, repairSymptoms } from '../content/repairs.ts';
-import { coverageLabels, serviceAreas } from '../content/service-areas.ts';
+import { coverageLabels, serviceAreas, showDistrictDetails } from '../content/service-areas.ts';
 import { systemKinds } from '../content/system-kinds.ts';
 import { systems, type Range } from '../content/systems.ts';
 import { suburbKey } from '../lib/format.ts';
@@ -33,11 +33,17 @@ function validRange(range: Range | undefined, field: string, integers = false) {
 test('business identity, public details and default time zone agree with configuration', () => {
   needsText(business.name, 'business.name');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.match(business.phone, /^[\d\s()]+$/, 'business.phone: display number required');
-  assert.match(business.phoneHref, /^tel:\+[1-9]\d+$/, 'business.phoneHref: international telephone number required');
+  if (business.phone) {
+    assert.match(business.phone, /^\+?[0-9(). -]{5,32}$/, 'business.phone: valid display number required');
+    const digits = business.phone.replace(/\D/g, '');
+    assert.ok(digits.length >= 5, 'business.phone: expected at least five digits');
+    assert.equal(business.phoneHref, `tel:${business.phone.startsWith('+') ? '+' : ''}${digits}`);
+  } else {
+    assert.equal(business.phoneHref, '');
+  }
   const config = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
-  assert.equal(config.name, business.name, 'Rename the business in site.config.json and content/business.ts');
-  assert.equal(config.timeZone, timeZone, 'Update matching default time zones in site.config.json and content/hours.ts');
+  assert.equal(config.name, business.name, 'Read the business name from site.config.json');
+  assert.equal(config.timeZone ?? '', timeZone, 'Read the default time zone from site.config.json');
 });
 
 test('system specs, standard installation prices and diagram kinds are valid', () => {
@@ -85,7 +91,7 @@ test('districts have map regions, unique suburbs and consistent coverage terms',
     const id = `serviceAreas ${area.id}`;
     needsText(area.name, `${id}.name`);
     assert.ok(Object.hasOwn(districtShapes, area.id), `${id}: missing schematic map shape`);
-    assert.ok(['ACT', 'NSW'].includes(area.state), `${id}.state: expected ACT or NSW`);
+    needsText(area.state, `${id}.state`);
     assert.ok(Object.hasOwn(coverageLabels, area.coverage), `${id}.coverage: unsupported coverage`);
     assert.ok(Number.isInteger(area.travelSurchargeAud) && (area.coverage === 'core'
       ? area.travelSurchargeAud === 0 : area.travelSurchargeAud > 0), `${id}.travelSurchargeAud: expected whole dollars consistent with coverage`);
@@ -99,11 +105,14 @@ test('districts have map regions, unique suburbs and consistent coverage terms',
       suburbs.set(key, area.id);
     }
   }
-  assert.deepEqual(Object.keys(districtShapes).sort(), serviceAreas.map(area => area.id).sort(), 'Remove map shapes for deleted districts');
+  if (showDistrictDetails) {
+    assert.deepEqual(Object.keys(districtShapes).sort(), serviceAreas.map(area => area.id).sort(), 'Remove map shapes for deleted districts');
+  }
 });
 
 test('suburb search handles partial names, punctuation, case and accents', () => {
-  const search = (query: string) => serviceAreas.flatMap(area => area.suburbs).filter(suburb => suburbKey(suburb).includes(suburbKey(query)));
+  const suburbs = ["O'Connor", 'Jerrabomberra', 'Kingston'];
+  const search = (query: string) => suburbs.filter(suburb => suburbKey(suburb).includes(suburbKey(query)));
   assert.deepEqual(search('oconnor'), ["O'Connor"]);
   assert.deepEqual(search('jerra'), ['Jerrabomberra']);
   assert.deepEqual(search('  Ó’CÒNNOR '), ["O'Connor"]);
@@ -126,10 +135,19 @@ test('service price references resolve and only the measure-up is free', () => {
 test('HVACBusiness schema follows source districts and opening hours', () => {
   const data = businessStructuredData();
   assert.equal(data['@type'], 'HVACBusiness');
-  assert.deepEqual(data.areaServed.map(area => [area.name, area.containsPlace.map(place => place.name)]),
-    serviceAreas.map(area => [`${area.name}, ${area.state}`, area.suburbs]));
-  assert.deepEqual(data.openingHoursSpecification.map(record => [record.dayOfWeek.split('/').at(-1), record.opens, record.closes]),
-    openingHours.filter(entry => entry.opens).map(({ day, opens, closes }) => [day, opens, closes]));
+  assert.equal(data.name, business.name);
+  assert.equal(data.telephone, business.phoneHref.slice(4) || undefined);
+  if (showDistrictDetails) {
+    assert.deepEqual(data.areaServed, serviceAreas.map(({ name, state, suburbs }) => ({
+      '@type': 'AdministrativeArea', name: `${name}, ${state}`,
+      containsPlace: suburbs.map(name => ({ '@type': 'Place', name })),
+    })));
+  } else {
+    assert.equal(data.areaServed, serviceArea || undefined);
+  }
+  const expectedHours = openingHours.filter(entry => entry.opens).map(({ day, opens, closes }) => [day, opens, closes]);
+  assert.deepEqual(data.openingHoursSpecification?.map(record => [record.dayOfWeek.split('/').at(-1), record.opens, record.closes]),
+    expectedHours.length ? expectedHours : undefined);
 });
 
 test('public enquiry copy avoids commitments', () => {

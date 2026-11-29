@@ -24,11 +24,11 @@ followed by `npm start` to preview the static export in `out/`.
 | --- | --- |
 | Installation price and availability | In [content/systems.ts](content/systems.ts), find the system by its stable `id`. For example, in `ducted-zoned-medium` change `fromPriceAud` from `11500` to `11900` and `availability` from `'available'` to `'limited'`. Prices are whole AUD, include GST and cover a standard install. Systems and Install quotes share the price. Systems shows the availability badge. Use `available`, `limited` or `paused`. |
 | Service prices | In [content/pricing.ts](content/pricing.ts), edit `priceAud`, `unit` or `note` for the relevant ID, such as `diagnostic-visit`. Home and Repairs share the figures. Edit the split-clean additional-head amount in its `note`. Leave the free `measure-up` at `0`. |
-| Suburbs and district charges | In [content/service-areas.ts](content/service-areas.ts), add a suburb to the district’s `suburbs` list. For example, add `'Taylor'` to `gungahlin`. The grouped list, finder and schema use the same list. Keep each suburb in just one district. Use whole AUD for `travelSurchargeAud`, and `usualRepairLeadDays` for the lower and upper bounds in repair areas. If you add a district, add its geometry in [content/district-shapes.ts](content/district-shapes.ts). |
-| Phone hours | In [content/hours.ts](content/hours.ts), edit `opens` and `closes` in 24-hour local time, for example `'07:30'`. Include each weekday once and omit both times for any closed day. Edit the IANA time zone here and in `site.config.json` if the business moves. The hours table, neutral phone-hours summary, browser status and schema share the schedule. Same-day intervals are supported. |
+| Suburbs and district charges | In [content/service-areas.ts](content/service-areas.ts), add a suburb to the district’s `suburbs` list. For example, add `'Taylor'` to `gungahlin`. The grouped list, finder and schema use the same list. Keep each suburb in just one district. Use whole AUD for `travelSurchargeAud`, and `usualRepairLeadDays` for the lower and upper bounds in repair areas. If you add a district, add its geometry in [content/district-shapes.ts](content/district-shapes.ts). Jamstacks setup hides the sample districts when the business name or service area changes. To publish detailed coverage, update the district list, geometry and map labels in [components/district-map.tsx](components/district-map.tsx), then set `showDistrictDetails` to `true`. |
+| Phone hours | In [content/hours.ts](content/hours.ts), edit `openingSchedule` with 24-hour local times such as `Mo-Fr 07:30–17:00; Sa 08:00–12:00`. Omit closed days or leave the whole schedule blank to hide hours. Set the IANA time zone in `site.config.json`. The hours table, browser status and schema share the schedule. Same-day intervals are supported. |
 | Symptoms | In [content/repairs.ts](content/repairs.ts), keep a unique, stable ID and an uppercase LCD `code` of at most eight characters. Edit possible causes, the safe first step, the applicable families and the priority. |
-| Business details | In [content/business.ts](content/business.ts), edit the display name, wordmark, public email, display phone and `tel:` link. Also update `name` in `site.config.json` when renaming. Edit the depot description on Contact. |
-| Page wording | Edit headings, copy, calls to action and checklist entries in each `app/**/page.tsx`. Edit the Home metadata description in `site.config.json` and the other page metadata descriptions in their route files. |
+| Business details | In [content/business.ts](content/business.ts), edit the public email, display phone and service area. The phone link derives from the display value. Leave the phone blank to hide it. Rename in `site.config.json` and update the decorative wordmark in [components/site-header.tsx](components/site-header.tsx) if editing it by hand. Jamstacks setup updates both. |
+| Page wording | Set the homepage hero heading and introduction during setup or edit them in [app/page.tsx](app/page.tsx). Add line breaks to split the hero heading. The site uses the business name when the heading is blank or a renamed site still has the sample heading. Edit other headings, copy, calls to action and checklist entries in each `app/**/page.tsx`. Edit the Home metadata description in `site.config.json` and the other page metadata descriptions in their route files. |
 
 Run `npm run check` after editing. To verify the example edits, serve the new export, compare the medium
 ducted price on Systems and Install quotes, check the `LIMITED` badge on Systems, and search Areas for
@@ -41,7 +41,7 @@ appliance diagrams and a schematic district map. The home hero is one illustrati
 states: `public/hero-light.webp` (day) and `public/hero-dark.webp` (the same scene at night). The theme
 picks one and only that file downloads. To replace the art, keep both files the same scene and framing,
 and give each a flat backdrop matching the `--sky` token (`#ECF1F5` light, `#0A1420` dark) so it blends
-into the hero. The social image is `public/og.png`. SVG artwork lives in `components/climate-art.tsx`,
+into the hero. The light illustration also serves as the social image. SVG artwork lives in `components/climate-art.tsx`,
 including the isobar `ContourEdge` section borders and `Streamlines` backgrounds,
 `components/district-map.tsx` and `components/icons.tsx`. The frost, ultramarine, ember and sky tokens,
 blueprint grid, vent slats, stipple, louvre and LCD textures live in `app/tailwind.input.css`. Host Grotesk, Ubuntu Sans and Tektur are self-hosted by their
@@ -68,7 +68,7 @@ Use public values only. Keep private notification addresses and credentials in t
 ## Contact
 
 Contact renders one `<jamstacks-support-form>` and loads one site bootstrap when a public Jamstacks
-site ID is set. With no ID it shows the email fallback. The email and phone appear in both states.
+site ID is set. With no ID it shows the email fallback. The public email appears in both states, along with the phone if provided.
 The hosted runtime owns the name, email and message fields, validation and submission. The repair
 and installation checklists are message guidance, with copy buttons on browsers that offer the
 Clipboard API. The hosted form accepts no attachments. SiteLink loads a full document when entering
@@ -113,7 +113,7 @@ through a running Next.js server. Do not put private credentials into CSP or rel
 ## Gallery assets
 
 `jamstacks/` contains [gallery metadata and captures](jamstacks/README.md). Customer builds, tests and
-Pages can run with that folder removed. The customer social image lives at `public/og.png`.
+Pages can run with that folder removed. The customer social image is `public/hero-light.webp`.
 
 After a fresh root-path build, regenerate the gallery captures using the portal’s optional capture
 tool, then run the separate manifest check.

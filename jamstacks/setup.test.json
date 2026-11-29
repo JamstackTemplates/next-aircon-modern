@@ -1,0 +1,22 @@
+{
+  "domain": "kauri-coast.example",
+  "values": {
+    "name": "Kāuri & Coast Heating and Cooling",
+    "timeZone": "Pacific/Auckland",
+    "description": "Heat-pump repairs, servicing and installation quotes across Auckland’s North Shore.",
+    "heroHeading": "Heat pumps, sorted.\nRepairs & installs.\nOn the North Shore.",
+    "introduction": "We service and install heat pumps and ducted heating across Tāmaki Makaurau.\nFrom a noisy unit to a new installation, our team can help.",
+    "email": "kiaora@kauri-coast.example",
+    "phone": "+64 9 555 0148",
+    "serviceArea": "Tāmaki Makaurau & the North Shore",
+    "hours": {
+      "monday": "08:00–16:30",
+      "tuesday": "08:00–16:30",
+      "wednesday": "08:00–16:30",
+      "thursday": "09:00–16:30",
+      "friday": "08:00–15:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

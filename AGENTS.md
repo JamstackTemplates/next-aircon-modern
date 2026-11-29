@@ -23,17 +23,19 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json
+and update the decorative wordmark in components/site-header.tsx if editing it by hand. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 Route files in `app/` own page copy, including Contact checklist text. `content/business.ts` owns
 public identity and contact details. `content/systems.ts` owns system specs, indicative installation
 prices and availability. `content/pricing.ts` owns service fees. `content/repairs.ts` owns symptoms and
-shared electrical safety copy. `content/service-areas.ts` owns districts, coverage and suburbs, with
-schematic geometry in `content/district-shapes.ts`. `content/hours.ts` owns the weekly schedule.
-Keep the file's default time zone and `site.config.json` in sync. See README.md for owner-edit examples.
+shared electrical safety copy. Setup binds the public email, phone and service area literals
+in `content/business.ts`, the hero heading and introduction in `app/page.tsx`, the weekly schedule
+in `content/hours.ts` and the name, description and time zone in `site.config.json`. `content/service-areas.ts` owns
+optional district coverage and suburbs, with geometry in `content/district-shapes.ts`. See README.md
+for owner-edit examples.
 
 ## Styling: Tailwind CSS v4
 

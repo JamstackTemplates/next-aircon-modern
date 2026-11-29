@@ -8,7 +8,7 @@ import { Icon, type IconName } from './icons';
 import { SiteLink } from './site-link';
 
 // The home hero art is one illustration in two lighting states: a summer/winter isometric cutaway of a
-// Canberra house by day (public/hero-light.webp) and the same scene at night (public/hero-dark.webp).
+// brick house by day (public/hero-light.webp) and the same scene at night (public/hero-dark.webp).
 // `.hero-art` in app/tailwind.input.css picks the pair by theme, so only the active one downloads.
 // Its flat backdrop matches the `sky` token, letting the picture dissolve into the section.
 function Frame({ children, art, coolLabel, warmLabel, readouts }: {
@@ -32,7 +32,7 @@ function Frame({ children, art, coolLabel, warmLabel, readouts }: {
         <ComfortDial className="absolute bottom-[2%] left-3 size-[clamp(4.75rem,17vw,7.5rem)] drop-shadow-[0_10px_18px_rgb(14_26_38/.18)] lg:bottom-[6%] lg:-left-6 lg:size-[clamp(8rem,11vw,10.5rem)]"/>
       </figure>
     </div>
-    <div className="wrap relative z-10 pb-3 lg:-mt-4">{readouts}</div>
+    {readouts && <div className="wrap relative z-10 pb-3 lg:-mt-4">{readouts}</div>}
     <ContourEdge fill="var(--bg)" className="h-12 sm:h-16 lg:h-20"/>
   </section>;
 }
@@ -49,12 +49,17 @@ function Readout({ value, tone = 'ink', children }: { value: string; tone?: 'coo
   </div>;
 }
 
-function Heading({ children }: { children: ReactNode }) {
-  return <h1 className="font-display text-[clamp(2.4rem,11vw,4.6rem)] leading-[.94] font-extrabold tracking-[-.066em] lg:text-[clamp(3.5rem,5.3vw,5.1rem)]">{children}</h1>;
+function Heading({ children }: { children: string }) {
+  const lines = children.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean);
+  return <h1 className="font-display wrap-anywhere text-[clamp(2.4rem,11vw,4.6rem)] leading-[.94] font-extrabold tracking-[-.066em] lg:text-[clamp(3.5rem,5.3vw,5.1rem)]">
+    {lines.map((line, i) => <span key={i} className={i > 0 && i === lines.length - 1 ? 'block text-warm-ink lg:text-[.82em]' : 'block'}>
+      {line}{' '}
+    </span>)}
+  </h1>;
 }
 
 function Intro({ children }: { children: ReactNode }) {
-  return <p className="mt-3 max-w-[36rem] text-[1.02rem] leading-snug text-muted lg:mt-6 lg:text-lg xl:text-xl">{children}</p>;
+  return <p className="mt-3 max-w-[36rem] text-[1.02rem] leading-snug whitespace-pre-line text-muted lg:mt-6 lg:text-lg xl:text-xl">{children}</p>;
 }
 
 function Rocker({ children, label }: { children: ReactNode; label: string }) {

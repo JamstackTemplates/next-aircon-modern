@@ -1,4 +1,5 @@
-import { serviceAreas, coverageLabels } from '../../content/service-areas';
+import { serviceArea } from '../../content/business';
+import { serviceAreas, coverageLabels, showDistrictDetails } from '../../content/service-areas';
 import { aud, rangeLabel } from '../../lib/format';
 import { pageMetadata } from '../../lib/metadata';
 import { CoverageMark, DistrictMap } from '../../components/district-map';
@@ -8,15 +9,26 @@ import { Action, SectionHeading, Text } from '../../components/sections';
 import { SuburbFinder } from '../../components/suburb-finder';
 import { SiteLink } from '../../components/site-link';
 
-export const metadata = pageMetadata('/service-areas/', 'Service areas', 'Find your suburb, coverage, travel surcharge and usual repair lead time for Canberra, Queanbeyan and nearby towns.');
+export const metadata = pageMetadata('/service-areas/', 'Service areas', serviceArea ? `Ask about air conditioning services in ${serviceArea}.` : 'Ask if we service your area.');
 
 export default function ServiceAreasPage() {
   return <>
     <PageHead art={<MapMotif className="w-full max-w-48"/>}>
       <PageHead.Title>Where we work</PageHead.Title>
-      <PageHead.Intro>Find your suburb and see which services, travel charges and typical repair lead times apply.</PageHead.Intro>
+      <PageHead.Intro>{showDistrictDetails
+        ? 'Find your suburb and see which services, travel charges and typical repair lead times apply.'
+        : serviceArea ? `We provide air conditioning services across ${serviceArea}.` : 'Tell us where you are and what you need.'}</PageHead.Intro>
     </PageHead>
 
+    {showDistrictDetails ? <DistrictCoverage/> : <section className="wrap py-9 sm:py-12">
+      <div className="mb-4"><Text>Get in touch to check availability at your address.</Text></div>
+      <Action href="/contact/" icon="mail">Send an enquiry</Action>
+    </section>}
+  </>;
+}
+
+function DistrictCoverage() {
+  return <>
     <section className="wrap pt-8 pb-9 sm:py-12">
       <DistrictMap>Schematic district map · select a district for details</DistrictMap>
     </section>

@@ -3,7 +3,7 @@ import { site } from './site.ts';
 // Centralised URL helpers. next/link and file-convention metadata add the base path themselves;
 // these helpers are only for plain <a href> and <img src> values that Next.js does not rewrite.
 
-/** Prefix a public asset path (e.g. /og.png) with the deployment base path. */
+/** Prefix a public asset path (e.g. /hero-light.webp) with the deployment base path. */
 export function asset(path: string): string {
   if (!path.startsWith('/')) throw new Error(`Asset paths must start with "/": ${path}`);
   return `${site.basePath}${path}`;

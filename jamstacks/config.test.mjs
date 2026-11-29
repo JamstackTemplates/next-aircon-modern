@@ -34,3 +34,32 @@ test('gallery captures match their public report and stay in the removable folde
   }
   assert.notEqual(report.captures[0].sha256, report.captures[1].sha256);
 });
+
+test('setup defaults and literals match the reviewed source files', () => {
+  const bytes = readFileSync(new URL(config.setup.path, root));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), config.setup.sha256);
+  const setup = JSON.parse(bytes);
+  const sources = Object.fromEntries(Object.entries(setup.files).map(([path, hash]) => {
+    const source = readFileSync(new URL(path, root));
+    assert.equal(createHash('sha256').update(source).digest('hex'), hash);
+    return [path, source.toString()];
+  }));
+  assert.deepEqual(Object.keys(setup.schema.properties), Object.keys(setup.bindings));
+  for (const { file, property, find, whenChanged, fromField } of [...Object.values(setup.bindings), ...setup.textReplacements]) {
+    const source = property ? JSON.parse(sources[file])[property] : sources[file];
+    assert.notEqual(source, undefined, `${file}#${property}`);
+    if (find) assert.equal(source.split(find).length, 2, `${file}#${property ?? find}`);
+    if (whenChanged) assert.ok(whenChanged.every(field => Object.hasOwn(setup.bindings, field)));
+    if (fromField) assert.ok(Object.hasOwn(setup.bindings, fromField.split('.')[0]));
+  }
+});
+
+test('the setup example supplies every field and replaces the homepage hero heading', () => {
+  const setup = JSON.parse(readFileSync(new URL(config.setup.path, root), 'utf8'));
+  const { values } = JSON.parse(readFileSync(new URL('./setup.test.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.keys(values).sort(), Object.keys(setup.schema.properties).sort());
+
+  const heading = values.heroHeading.trim();
+  assert.ok(heading);
+  assert.notEqual(heading, JSON.parse(setup.bindings.heroHeading.find));
+});

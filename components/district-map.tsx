@@ -20,7 +20,7 @@ export function DistrictMap({ teaser = false, children }: { teaser?: boolean; ch
   return <figure className="stipple rounded-ui border border-line bg-surface p-2 sm:p-4">
     <svg viewBox="46 7 552 374" className={`mx-auto w-full ${teaser ? 'max-h-[405px]' : 'max-h-[550px]'}`}
       aria-labelledby={`${id}-label`} fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <title id={`${id}-label`}>Schematic map of the Canberra and Queanbeyan service districts</title>
+      <title id={`${id}-label`}>Schematic map of our service districts</title>
       <defs>
         <pattern id={`${id}-core`} width="7" height="7" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r=".75" fill="var(--cool)" opacity=".38"/>

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { business } from '../../content/business';
+import { openingHours } from '../../content/hours';
 import { ComfortDial, EnquiryMotif } from '../../components/climate-art';
 import { EmailLink, HoursChip, HoursTable, PhoneLink } from '../../components/contact-details';
 import { CopyChecklist } from '../../components/copy-checklist';
@@ -10,7 +11,7 @@ import { SectionHeading, Text } from '../../components/sections';
 import { pageMetadata } from '../../lib/metadata';
 import { site } from '../../lib/site';
 
-export const metadata = pageMetadata('/contact/', 'Contact', 'Send a repair enquiry or ask for an air conditioning install quote in Canberra and Queanbeyan.');
+export const metadata = pageMetadata('/contact/', 'Contact', 'Send a repair enquiry or ask for an air conditioning install quote.');
 
 const repairChecklist = [
   'Your suburb',
@@ -73,17 +74,17 @@ export default function ContactPage() {
       </div>
     </section>
 
-    <section className="wrap grid gap-6 py-9 md:grid-cols-2 md:gap-12 lg:py-13">
+    <section className={`wrap grid gap-6 py-9 md:gap-12 lg:py-13 ${openingHours.length ? 'md:grid-cols-2' : ''}`}>
       <div className="grid content-start justify-items-start gap-3">
         <SectionHeading>Contact details</SectionHeading>
         <EmailLink className="text-link font-display text-[clamp(1.12rem,3vw,1.6rem)] font-bold"/>
         <PhoneLink className="text-link font-readout"/>
         <Text>Our van depot and workshop are in Fyshwick near the Fyshwick Fresh Food Markets. We work at your property and have no walk-in counter.</Text>
       </div>
-      <div className="grid content-start justify-items-start gap-3">
-        <HoursTable>Canberra office and phone hours</HoursTable>
+      {openingHours.length > 0 && <div className="grid content-start justify-items-start gap-3">
+        <HoursTable/>
         <HoursChip dial/>
-      </div>
+      </div>}
     </section>
   </>;
 }

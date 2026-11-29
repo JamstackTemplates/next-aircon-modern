@@ -1,6 +1,8 @@
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 import { pageMetadata } from '../lib/metadata';
-import { serviceAreas, coverageLabels } from '../content/service-areas';
+import { business, serviceArea } from '../content/business';
+import { serviceAreas, coverageLabels, showDistrictDetails } from '../content/service-areas';
+import { openingHours } from '../content/hours';
 import { servicePrice } from '../content/pricing';
 import { systems } from '../content/systems';
 import { aud, rangeAcross } from '../lib/format';
@@ -12,35 +14,34 @@ import { EmailLink, HoursChip, HoursTable, PhoneLink } from '../components/conta
 import { SiteLink } from '../components/site-link';
 import { Icon } from '../components/icons';
 
+const heroHeading = "Cool summers.\nWarm winters.\nOne local crew.";
+const introduction = "Split-system and ducted reverse-cycle air conditioning, repaired, serviced and installed across Canberra and Queanbeyan.";
+
 export const metadata = pageMetadata('/');
 
 export default function HomePage() {
   const wallCapacity = rangeAcross(systems.filter(system => system.kind === 'wall-split').map(system => system.capacityKw), 'wall split capacity', 1);
   const zonedCapacity = rangeAcross(systems.filter(system => system.kind === 'zoned').map(system => system.capacityKw), 'zoned ducted capacity');
   return <>
-    <HomeHero art="Cutaway of a Canberra brick house: a wall split cools the living room on a summer afternoon while zoned ceiling ducts warm the bedrooms on a frosty morning"
-      coolLabel="January · wall split cooling" warmLabel="July · ducted heating"
-      readouts={<HomeHero.Readouts>
+    <HomeHero art="Cutaway of a brick house: a wall split cools the living room on a summer afternoon while zoned ceiling ducts warm the bedrooms on a frosty morning"
+      coolLabel="Summer · wall split cooling" warmLabel="Winter · ducted heating"
+      readouts={showDistrictDetails && <HomeHero.Readouts>
         <HomeHero.Readout value="38 °C" tone="warm">January afternoons we cool against</HomeHero.Readout>
         <HomeHero.Readout value="−5 °C" tone="cool">July mornings we heat through</HomeHero.Readout>
-        <HomeHero.Readout value={String(serviceAreas.length)}>Districts and towns from our Fyshwick depot</HomeHero.Readout>
+        <HomeHero.Readout value={String(serviceAreas.length)}>Service districts and towns</HomeHero.Readout>
         <HomeHero.Readout value={aud(servicePrice('diagnostic-visit').priceAud)}>Diagnostic visit, inc GST</HomeHero.Readout>
       </HomeHero.Readouts>}>
-      <HomeHero.Heading>
-        <span className="block">Cool summers.</span>{' '}
-        <span className="block">Warm winters.</span>{' '}
-        <span className="block text-warm-ink lg:text-[.82em]">One Canberra crew.</span>
-      </HomeHero.Heading>
-      <HomeHero.Intro>Split-system and ducted reverse-cycle air conditioning, repaired, serviced and installed across Canberra and Queanbeyan.</HomeHero.Intro>
+      <HomeHero.Heading>{heroHeading.trim() || business.name}</HomeHero.Heading>
+      <HomeHero.Intro>{introduction}</HomeHero.Intro>
       <HomeHero.Rocker label="What can we help with?">
         <ModeKey href="/repairs/" tone="cool">Repair a system</ModeKey>
         <ModeKey href="/quotes/" tone="warm">Quote a new install</ModeKey>
       </HomeHero.Rocker>
       <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mt-5">
         <SiteLink className="text-link inline-flex items-center gap-1.5 text-sm" href="/service-areas/">
-          <Icon name="pin" className="size-4"/>Canberra &amp; Queanbeyan, check your suburb
+          <Icon name="pin" className="size-4"/>{serviceArea || 'Check our service area'}
         </SiteLink>
-        <span className="lg:block"><HoursChip/></span>
+        {openingHours.length > 0 && <span className="lg:block"><HoursChip/></span>}
       </div>
     </HomeHero>
 
@@ -77,19 +78,19 @@ export default function HomePage() {
 
     <section className="relative isolate border-t border-line">
       <div className="blueprint fade-edges absolute inset-0 -z-10" data-decor aria-hidden="true"/>
-    <div className="wrap grid items-center gap-7 py-11 md:grid-cols-[1.42fr_1fr] sm:py-15 lg:gap-13 lg:py-19">
+    <div className={`wrap grid items-center gap-7 py-11 sm:py-15 lg:gap-13 lg:py-19 ${showDistrictDetails ? 'md:grid-cols-[1.42fr_1fr]' : ''}`}>
       <div className="md:order-2">
         <SectionHeading kicker="03 · Coverage">Where we work</SectionHeading>
-        <div className="mt-4"><Text>From our Fyshwick depot, we cover Canberra and Queanbeyan, plus selected nearby towns for install quotes.</Text></div>
-        <dl className="mt-3 divide-y divide-line text-sm">
+        <div className="mt-4"><Text>{serviceArea ? `We cover ${serviceArea}.` : 'Ask us if we work in your area.'}</Text></div>
+        {showDistrictDetails && <dl className="mt-3 divide-y divide-line text-sm">
           {(Object.keys(coverageLabels) as (keyof typeof coverageLabels)[]).map(coverage => <div key={coverage} className="grid grid-cols-[7.25rem_minmax(0,1fr)] gap-2 py-3">
             <dt className="font-display font-bold"><CoverageMark coverage={coverage}/></dt>
             <dd className="text-muted">{serviceAreas.filter(area => area.coverage === coverage).map(area => area.name).join(', ')}</dd>
           </div>)}
-        </dl>
-        <div className="mt-4"><Action href="/service-areas/" icon="pin">Check your suburb</Action></div>
+        </dl>}
+        <div className="mt-4"><Action href="/service-areas/" icon="pin">{showDistrictDetails ? 'Check your suburb' : 'See service areas'}</Action></div>
       </div>
-      <DistrictMap teaser>Coverage by district · select a district for travel and lead times</DistrictMap>
+      {showDistrictDetails && <DistrictMap teaser>Coverage by district · select a district for travel and lead times</DistrictMap>}
     </div>
     </section>
 
@@ -118,7 +119,7 @@ export default function HomePage() {
         <SectionHeading kicker="05 · Contact">Talk to the crew</SectionHeading>
         <EmailLink className="text-link font-display text-[clamp(1.15rem,4vw,2.12rem)] font-extrabold"/>
         <PhoneLink className="text-link font-readout"/>
-        <HoursTable>Canberra phone hours</HoursTable>
+        <HoursTable/>
         <HoursChip dial/>
         <Action href="/contact/" icon="mail">Send an enquiry</Action>
       </div>

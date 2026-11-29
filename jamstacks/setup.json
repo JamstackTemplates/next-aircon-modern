@@ -1,0 +1,320 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "heroHeading": {
+        "type": "string",
+        "title": "Homepage hero heading",
+        "maxLength": 120,
+        "description": "Enter one phrase per line. Leave blank to show your business name.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your heating and air conditioning business in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The city or region you serve."
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/contact/page.tsx": "627e3879d3b73a70998165ccfba551241626843bbc32d50b1957735d9d19c76c",
+    "app/page.tsx": "6edc60ad2caf0c6070f39e483b1aba0222a674674d02408a51aa49029d155844",
+    "components/site-header.tsx": "b27993c37ca70f5008f1dad80ad3125f1cf9770d62cc648093d12c80c3b38bb3",
+    "content/business.ts": "43ac35432745b254aacddf572ecfc9fb9e83b21334a50e850616ca2ff5db2a11",
+    "content/hours.ts": "ea1b93fc6c3d0211214ed3c050ea27297cc4bf6de260220f705abb5ae6cc998d",
+    "content/service-areas.ts": "9376d9f2231c60b3c9887379e101d5fa383ce89ea3f8961f8cc67d1f3e87b0b0",
+    "site.config.json": "bb9a193927bdc90cd5f67118368893fd6249c29a86725bdb97de64fd0fd7ce97"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "heroHeading": {
+      "file": "app/page.tsx",
+      "find": "\"Cool summers.\\nWarm winters.\\nOne local crew.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "app/page.tsx",
+      "find": "\"Split-system and ducted reverse-cycle air conditioning, repaired, serviced and installed across Canberra and Queanbeyan.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@cirrusandhearth.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+61 2 5550 3184\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Canberra & Queanbeyan\"",
+      "format": "tsValue"
+    },
+    "hours": {
+      "file": "content/hours.ts",
+      "find": "\"Mo-Fr 07:30–17:00; Sa 08:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-header.tsx",
+      "find": "\n      <span className=\"relative\">Cirrus\n        <svg viewBox=\"0 0 54 7\" className=\"absolute -bottom-1 left-0 h-1.5 w-full\" aria-hidden=\"true\" fill=\"none\" stroke=\"var(--cool)\">\n          <path d=\"M1 5C18 5 22 1 37 1h15M13 7c15 0 15-3 28-3h7\" strokeWidth=\"1.5\" strokeLinecap=\"round\"/>\n        </svg>\n      </span>\n      <span className=\"text-warm\">&amp;</span><span>Hearth</span>",
+      "format": "jsxText",
+      "fromField": "name"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "components/site-header.tsx",
+      "find": "    <span className=\"mt-1.5 font-readout text-[.66rem] leading-none font-medium tracking-[.28em] uppercase\">Climate</span>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "name",
+        "serviceArea"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "        <Text>Our van depot and workshop are in Fyshwick near the Fyshwick Fresh Food Markets. We work at your property and have no walk-in counter.</Text>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "app/page.tsx",
+      "find": "\"Cool summers.\\nWarm winters.\\nOne local crew.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "\"Split-system and ducted reverse-cycle air conditioning, repaired, serviced and installed across Canberra and Queanbeyan.\"",
+      "format": "tsValue",
+      "replace": "We repair, service and install split-system and ducted reverse-cycle air conditioning."
+    },
+    {
+      "whenChanged": [
+        "name",
+        "serviceArea"
+      ],
+      "file": "content/service-areas.ts",
+      "find": "export const showDistrictDetails: boolean = true;",
+      "replace": "export const showDistrictDetails: boolean = false;"
+    }
+  ]
+}

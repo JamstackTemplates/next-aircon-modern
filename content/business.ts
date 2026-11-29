@@ -1,8 +1,12 @@
-/** Shared public identity. Also update site.config.json when renaming the site. */
+import config from '../site.config.json' with { type: 'json' };
+
+export const publicEmail = "hello@cirrusandhearth.example";
+export const publicPhone: string = "+61 2 5550 3184";
+export const serviceArea: string = "Canberra & Queanbeyan";
+
 export const business = {
-  name: 'Cirrus & Hearth Climate',
-  wordmark: { cool: 'Cirrus', warm: 'Hearth', descriptor: 'Climate' },
-  email: 'hello@cirrusandhearth.example',
-  phone: '(02) 5550 3184',
-  phoneHref: 'tel:+61255503184',
+  name: config.name,
+  email: publicEmail,
+  phone: publicPhone,
+  phoneHref: publicPhone ? 'tel:' + publicPhone.replace(/[^+0-9]/g, '') : '',
 } as const;
